@@ -8,10 +8,10 @@
 include lib/xlat_tables_v2/xlat_tables.mk
 include lib/libfdt/libfdt.mk
 PLAT_INCLUDES		:=	\
-			-Iplat/intel/soc/agilex5/include/		\
-			-Iplat/intel/soc/common/drivers/		\
-			-Iplat/intel/soc/common/lib/sha/		\
-			-Iplat/intel/soc/common/include/
+			-Iplat/altera/soc/agilex5/include/		\
+			-Iplat/altera/soc/common_intel/drivers/		\
+			-Iplat/altera/soc/common_intel/lib/sha/		\
+			-Iplat/altera/soc/common_intel/include/
 
 # GIC-600 configuration
 GICV3_SUPPORT_GIC600	:=	1
@@ -30,17 +30,17 @@ PLAT_BL_COMMON_SOURCES	:=	\
 			drivers/delay_timer/delay_timer.c		\
 			drivers/delay_timer/generic_delay_timer.c	\
 			drivers/ti/uart/aarch64/16550_console.S		\
-			plat/intel/soc/common/aarch64/platform_common.c	\
-			plat/intel/soc/common/aarch64/plat_helpers.S	\
-			plat/intel/soc/common/drivers/ccu/ncore_ccu.c	\
-			plat/intel/soc/common/drivers/combophy/combophy.c			\
-			plat/intel/soc/common/drivers/sdmmc/sdmmc.c			\
-			plat/intel/soc/common/drivers/ddr/ddr.c			\
-			plat/intel/soc/common/drivers/nand/nand.c			\
-			plat/intel/soc/common/lib/sha/sha.c				\
-			plat/intel/soc/common/lib/utils/alignment_utils.c \
-			plat/intel/soc/common/socfpga_delay_timer.c	\
-			plat/intel/soc/common/socfpga_dt.c
+			plat/altera/soc/common_intel/aarch64/platform_common.c	\
+			plat/altera/soc/common_intel/aarch64/plat_helpers.S	\
+			plat/altera/soc/common_intel/drivers/ccu/ncore_ccu.c	\
+			plat/altera/soc/common_intel/drivers/combophy/combophy.c			\
+			plat/altera/soc/common_intel/drivers/sdmmc/sdmmc.c			\
+			plat/altera/soc/common_intel/drivers/ddr/ddr.c			\
+			plat/altera/soc/common_intel/drivers/nand/nand.c			\
+			plat/altera/soc/common_intel/lib/sha/sha.c				\
+			plat/altera/soc/common_intel/lib/utils/alignment_utils.c \
+			plat/altera/soc/common_intel/socfpga_delay_timer.c	\
+			plat/altera/soc/common_intel/socfpga_dt.c
 
 BL2_SOURCES		+=	\
 		common/desc_image_load.c				\
@@ -60,26 +60,26 @@ BL2_SOURCES		+=	\
 		drivers/synopsys/emmc/dw_mmc.c				\
 		lib/cpus/aarch64/cortex_a55.S				\
 		lib/cpus/aarch64/cortex_a76.S				\
-		plat/intel/soc/agilex5/soc/agilex5_clock_manager.c	\
-		plat/intel/soc/agilex5/soc/agilex5_memory_controller.c	\
-		plat/intel/soc/agilex5/soc/agilex5_mmc.c		\
-		plat/intel/soc/agilex5/soc/agilex5_pinmux.c		\
-		plat/intel/soc/agilex5/soc/agilex5_power_manager.c	\
-		plat/intel/soc/agilex5/soc/agilex5_ddr.c		\
-		plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c	\
-		plat/intel/soc/common/bl2_plat_mem_params_desc.c	\
-		plat/intel/soc/common/socfpga_image_load.c		\
-		plat/intel/soc/common/socfpga_ros.c			\
-		plat/intel/soc/common/socfpga_storage.c			\
-		plat/intel/soc/common/socfpga_vab.c			\
-		plat/intel/soc/common/soc/socfpga_emac.c		\
-		plat/intel/soc/common/soc/socfpga_firewall.c		\
-		plat/intel/soc/common/soc/socfpga_handoff.c		\
-		plat/intel/soc/common/soc/socfpga_mailbox.c		\
-		plat/intel/soc/common/soc/socfpga_reset_manager.c	\
-		plat/intel/soc/common/drivers/qspi/cadence_qspi.c	\
-		plat/intel/soc/agilex5/bl2_plat_setup.c			\
-		plat/intel/soc/common/drivers/wdt/watchdog.c
+		plat/altera/soc/agilex5/soc/agilex5_clock_manager.c	\
+		plat/altera/soc/agilex5/soc/agilex5_memory_controller.c	\
+		plat/altera/soc/agilex5/soc/agilex5_mmc.c		\
+		plat/altera/soc/agilex5/soc/agilex5_pinmux.c		\
+		plat/altera/soc/agilex5/soc/agilex5_power_manager.c	\
+		plat/altera/soc/agilex5/soc/agilex5_ddr.c		\
+		plat/altera/soc/agilex5/soc/agilex5_iossm_mailbox.c	\
+		plat/altera/soc/common_intel/bl2_plat_mem_params_desc.c	\
+		plat/altera/soc/common_intel/socfpga_image_load.c		\
+		plat/altera/soc/common_intel/socfpga_ros.c			\
+		plat/altera/soc/common_intel/socfpga_storage.c			\
+		plat/altera/soc/common_intel/socfpga_vab.c			\
+		plat/altera/soc/common_intel/soc/socfpga_emac.c		\
+		plat/altera/soc/common_intel/soc/socfpga_firewall.c		\
+		plat/altera/soc/common_intel/soc/socfpga_handoff.c		\
+		plat/altera/soc/common_intel/soc/socfpga_mailbox.c		\
+		plat/altera/soc/common_intel/soc/socfpga_reset_manager.c	\
+		plat/altera/soc/common_intel/drivers/qspi/cadence_qspi.c	\
+		plat/altera/soc/agilex5/bl2_plat_setup.c			\
+		plat/altera/soc/common_intel/drivers/wdt/watchdog.c
 
 include lib/zlib/zlib.mk
 
@@ -90,19 +90,19 @@ BL31_SOURCES	+=	\
 		lib/cpus/aarch64/cortex_a55.S				\
 		lib/cpus/aarch64/cortex_a76.S				\
 		plat/common/plat_psci_common.c				\
-		plat/intel/soc/agilex5/bl31_plat_setup.c		\
-		plat/intel/soc/agilex5/soc/agilex5_cache.S		\
-		plat/intel/soc/agilex5/soc/agilex5_clock_manager.c	\
-		plat/intel/soc/agilex5/soc/agilex5_power_manager.c	\
-		plat/intel/soc/common/socfpga_psci.c			\
-		plat/intel/soc/common/socfpga_sip_svc.c			\
-		plat/intel/soc/common/socfpga_sip_svc_v2.c			\
-		plat/intel/soc/common/socfpga_topology.c		\
-		plat/intel/soc/common/sip/socfpga_sip_ecc.c		\
-		plat/intel/soc/common/sip/socfpga_sip_fcs.c		\
-		plat/intel/soc/common/soc/socfpga_mailbox.c		\
-		plat/intel/soc/common/soc/socfpga_system_manager.c	\
-		plat/intel/soc/common/soc/socfpga_reset_manager.c
+		plat/altera/soc/agilex5/bl31_plat_setup.c		\
+		plat/altera/soc/agilex5/soc/agilex5_cache.S		\
+		plat/altera/soc/agilex5/soc/agilex5_clock_manager.c	\
+		plat/altera/soc/agilex5/soc/agilex5_power_manager.c	\
+		plat/altera/soc/common_intel/socfpga_psci.c			\
+		plat/altera/soc/common_intel/socfpga_sip_svc.c			\
+		plat/altera/soc/common_intel/socfpga_sip_svc_v2.c			\
+		plat/altera/soc/common_intel/socfpga_topology.c		\
+		plat/altera/soc/common_intel/sip/socfpga_sip_ecc.c		\
+		plat/altera/soc/common_intel/sip/socfpga_sip_fcs.c		\
+		plat/altera/soc/common_intel/soc/socfpga_mailbox.c		\
+		plat/altera/soc/common_intel/soc/socfpga_system_manager.c	\
+		plat/altera/soc/common_intel/soc/socfpga_reset_manager.c
 
 # Configs for A76 and A55
 HW_ASSISTED_COHERENCY := 1
