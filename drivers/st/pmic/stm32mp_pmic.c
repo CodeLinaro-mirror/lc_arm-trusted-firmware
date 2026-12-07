@@ -308,7 +308,7 @@ static int pmic_get_voltage(const struct regul_description *desc)
 
 static int pmic_set_voltage(const struct regul_description *desc, uint16_t mv)
 {
-	VERBOSE("%s: get volt\n", desc->node_name);
+	VERBOSE("%s: set volt\n", desc->node_name);
 
 	return stpmic1_regulator_voltage_set(desc->node_name, mv);
 }
