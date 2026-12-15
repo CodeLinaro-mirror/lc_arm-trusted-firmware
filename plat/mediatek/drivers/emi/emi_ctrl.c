@@ -90,6 +90,28 @@ static uint64_t emi_mpu_read_by_type(unsigned int reg_type, unsigned int region,
 	}
 }
 
+#ifdef CONFIG_MTK_EMI_PKVM
+static bool is_pkvm_emi_region(u_register_t region)
+{
+	return region == PKVM_CMA_REGION_ID || region == PKVM_HYP_REGION_ID ||
+	       region == PKVM_PVMFW_REGION_ID;
+}
+#endif
+
+/* The host may read back the pKVM regions only, unless debugging. */
+static bool emi_read_allowed(u_register_t type, u_register_t region)
+{
+#ifdef MTK_EMI_MPU_DEBUG
+	return true;
+#elif defined(CONFIG_MTK_EMI_PKVM)
+	return (type == EMIMPU_READ_SA || type == EMIMPU_READ_EA ||
+		type == EMIMPU_READ_ENABLE || type == EMIMPU_READ_AID) &&
+	       is_pkvm_emi_region(region);
+#else
+	return false;
+#endif
+}
+
 static u_register_t sip_emidbg_control(u_register_t op_id,
 				       u_register_t x2,
 				       u_register_t x3,
@@ -100,15 +122,36 @@ static u_register_t sip_emidbg_control(u_register_t op_id,
 	enum mtk_bl31_status ret;
 
 	switch (op_id) {
+#ifdef CONFIG_MTK_EMI_PKVM
+	case EMIMPU_SET:
+		/*
+		 * Safe for NS-EL1: the pKVM regions are set-once (no CLEAR, a
+		 * later SET is denied) and the host programs them before
+		 * finalize_pkvm(). The library validates the range; x3 is the
+		 * exclusive end address (the protected range is
+		 * [start, end)). The 64-bit rejects are needed here because
+		 * the library takes uint32_t arguments.
+		 */
+		if (!is_pkvm_emi_region(x4))
+			return MTK_SIP_E_INVALID_RANGE;
+		if (x2 > UINT32_MAX || x3 > UINT32_MAX)
+			return MTK_SIP_E_INVALID_RANGE;
+
+		ret = emi_mpu_set_protection((uint32_t)x2, (uint32_t)x3,
+					     (unsigned int)x4);
+		break;
+#endif
 	case EMIDBG_DUMP:
 		return MTK_SIP_E_SUCCESS;
 	case EMIDBG_MSG:
 		return MTK_SIP_E_SUCCESS;
-#ifdef MTK_EMI_MPU_DEBUG
 	case EMIMPU_READ:
+		if (!emi_read_allowed(x2, x3))
+			return MTK_SIP_E_NOT_SUPPORTED;
+		if (x2 == EMIMPU_READ_AID && x4 > UINT32_MAX)
+			return MTK_SIP_E_INVALID_RANGE;
 		return emi_mpu_read_by_type((unsigned int)x2, (unsigned int)x3,
 					    (unsigned int)x4, smccc_ret);
-#endif
 	case EMIMPU_CLEAR_MD:
 		ret = emi_clear_md_violation();
 		break;
