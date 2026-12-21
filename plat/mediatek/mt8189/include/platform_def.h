@@ -145,6 +145,10 @@
 #define BL32_EMI_REGION_ID 	(2)
 #define GPUMPU_EMI_REGION_ID 	(12)
 
+#define PKVM_CMA_REGION_ID	(3)
+#define PKVM_HYP_REGION_ID	(4)
+#define PKVM_PVMFW_REGION_ID	(5)
+
 #define IOMMU_REG_RNG_SIZE	(0x5000)
 
 /*******************************************************************************
