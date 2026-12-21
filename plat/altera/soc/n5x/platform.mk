@@ -6,9 +6,9 @@
 #
 
 PLAT_INCLUDES		:=	\
-			-Iplat/intel/soc/n5x/include/			\
-			-Iplat/intel/soc/common/drivers/		\
-			-Iplat/intel/soc/common/include/
+			-Iplat/altera/soc/n5x/include/			\
+			-Iplat/altera/soc/common_intel/drivers/		\
+			-Iplat/altera/soc/common_intel/include/
 
 # Include GICv2 driver files
 include drivers/arm/gic/v2/gicv2.mk
@@ -24,11 +24,11 @@ PLAT_BL_COMMON_SOURCES	:=	\
 			drivers/ti/uart/aarch64/16550_console.S		\
 			lib/xlat_tables/aarch64/xlat_tables.c 		\
 			lib/xlat_tables/xlat_tables_common.c 		\
-			plat/intel/soc/common/aarch64/platform_common.c \
-			plat/intel/soc/common/aarch64/plat_helpers.S	\
-			plat/intel/soc/common/socfpga_delay_timer.c     \
-			plat/intel/soc/common/drivers/ccu/ncore_ccu.c	\
-			plat/intel/soc/common/lib/utils/alignment_utils.c
+			plat/altera/soc/common_intel/aarch64/platform_common.c \
+			plat/altera/soc/common_intel/aarch64/plat_helpers.S	\
+			plat/altera/soc/common_intel/socfpga_delay_timer.c     \
+			plat/altera/soc/common_intel/drivers/ccu/ncore_ccu.c	\
+			plat/altera/soc/common_intel/lib/utils/alignment_utils.c
 
 BL2_SOURCES     +=
 
@@ -37,16 +37,16 @@ BL31_SOURCES	+=	\
 		lib/cpus/aarch64/aem_generic.S				\
 		lib/cpus/aarch64/cortex_a53.S				\
 		plat/common/plat_psci_common.c				\
-		plat/intel/soc/n5x/bl31_plat_setup.c			\
-		plat/intel/soc/n5x/soc/n5x_clock_manager.c		\
-		plat/intel/soc/common/socfpga_psci.c			\
-		plat/intel/soc/common/socfpga_sip_svc.c			\
-		plat/intel/soc/common/socfpga_sip_svc_v2.c		\
-		plat/intel/soc/common/socfpga_topology.c		\
-		plat/intel/soc/common/sip/socfpga_sip_ecc.c             \
-		plat/intel/soc/common/sip/socfpga_sip_fcs.c		\
-		plat/intel/soc/common/soc/socfpga_mailbox.c		\
-		plat/intel/soc/common/soc/socfpga_reset_manager.c
+		plat/altera/soc/n5x/bl31_plat_setup.c			\
+		plat/altera/soc/n5x/soc/n5x_clock_manager.c		\
+		plat/altera/soc/common_intel/socfpga_psci.c			\
+		plat/altera/soc/common_intel/socfpga_sip_svc.c			\
+		plat/altera/soc/common_intel/socfpga_sip_svc_v2.c		\
+		plat/altera/soc/common_intel/socfpga_topology.c		\
+		plat/altera/soc/common_intel/sip/socfpga_sip_ecc.c             \
+		plat/altera/soc/common_intel/sip/socfpga_sip_fcs.c		\
+		plat/altera/soc/common_intel/soc/socfpga_mailbox.c		\
+		plat/altera/soc/common_intel/soc/socfpga_reset_manager.c
 
 # Don't have the Linux kernel as a BL33 image by default
 ARM_LINUX_KERNEL_AS_BL33	:=	0

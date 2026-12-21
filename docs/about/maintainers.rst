@@ -622,7 +622,7 @@ Intel SocFPGA platform ports
 :|F|: docs/plat/intel-agilex.rst
 :|F|: docs/plat/intel-agilex5.rst
 :|F|: docs/plat/intel-stratix10.rst
-:|F|: plat/intel/soc/
+:|F|: plat/altera/soc/
 :|F|: drivers/intel/soc/
 
 Marvell platform ports and SoC drivers
